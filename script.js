@@ -3,15 +3,37 @@
 // DEFAULT CUES: change these to customize what loads after a page refresh.
 // Times are seconds since Start (e.g. 6:30 = 390 seconds).
 const defaults = [
-  {seconds:10,text:'IE Crash Course'},
-  {seconds:130,text:'Invocation'},
-  {seconds:210,text:'Sukha Kriya'},
-  {seconds:660,text:'AUM Chanting'},
-  {seconds:960,text:'Agna focused Fluttering Breaths'},
-  {seconds:1230,text:'Bandhas'},
-  {seconds:1360,text:'Agna Focused Breath Watching'},
-  {seconds:1800,text:'Invocation'}
+  {seconds:20,text:'Invocation'},
+  {seconds:140,text:'IE Crash Course'},
+  {seconds:290,text:'Patangasana'},
+  {seconds:440,text:'Shishupalasana right leg'},
+  {seconds:590,text:'Shishupalasana left leg'},
+
+  {seconds:740,text:'Nadi Bibhajana'},
+ 
+
+  {seconds:1070,text:'Sukha Kriya'},
+  {seconds:1550,text:'AUM Chanting'},
+  {seconds:1920,text:'Agna focused Fluttering Breaths'},
+  {seconds:2220,text:'Bandhas'},
+  {seconds:2320,text:'Agna Focused Breath Watching'},
+
+  {seconds:2700,text:'Invocation'}
 ];
+
+
+
+// OPTIONAL FUTURE MP3 SUPPORT — intentionally disabled.
+// Add a field such as `mp3: 'sounds/my-cue.mp3'` to a cue above.
+// Then replace `speak(cue.text)` in tick() with:
+// if (cue.mp3) {
+//   const audio = new Audio(cue.mp3);
+//   audio.play().catch(console.warn);
+// } else {
+//   speak(cue.text);
+// }
+// Put the MP3 files in a `sounds/` folder in your GitHub Pages repository.
+
 
 // Timer state; nothing is stored between page refreshes.
 let cues = defaults.map((cue, i) => ({ ...cue, id: i + 1, played: false }));
@@ -168,16 +190,18 @@ function speak(message) {
   speechSynthesis.speak(utterance);
 }
 
-// OPTIONAL FUTURE MP3 SUPPORT — intentionally disabled.
-// Add a field such as `mp3: 'sounds/my-cue.mp3'` to a cue above.
-// Then replace `speak(cue.text)` in tick() with:
-// if (cue.mp3) {
-//   const audio = new Audio(cue.mp3);
-//   audio.play().catch(console.warn);
-// } else {
-//   speak(cue.text);
-// }
-// Put the MP3 files in a `sounds/` folder in your GitHub Pages repository.
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Ask the browser to keep the screen awake while the timer runs.
 // iOS/browser support varies; this is not a guarantee.
